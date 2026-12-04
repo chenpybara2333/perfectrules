@@ -1,0 +1,616 @@
+# CFPilot 自动生成订阅
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+unified-delay: true
+tcp-concurrent: true
+
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  nameserver:
+    - https://223.5.5.5/dns-query
+    - https://dns.alidns.com/dns-query
+  fallback:
+    - 8.8.4.4
+    - 1.1.1.1
+  fallback-filter:
+    geoip: true
+    geoip-code: CN
+
+proxies:
+  - name: "官方优选IP 104.16.128.1 #1"
+    type: vless
+    uuid: 2e04b0ed-afa2-4197-b0db-e09b2e7bb7f7
+    server: 104.16.128.1
+    port: 443
+    network: ws
+    tls: true
+    servername: r5nyh91v.pages.dev
+    client-fingerprint: chrome
+    ws-opts:
+      path: "/qmxewsabxg"
+      headers:
+        Host: r5nyh91v.pages.dev
+
+  - name: "官方优选IP 104.17.64.1 #2"
+    type: vless
+    uuid: 2e04b0ed-afa2-4197-b0db-e09b2e7bb7f7
+    server: 104.17.64.1
+    port: 443
+    network: ws
+    tls: true
+    servername: r5nyh91v.pages.dev
+    client-fingerprint: chrome
+    ws-opts:
+      path: "/qmxewsabxg"
+      headers:
+        Host: r5nyh91v.pages.dev
+
+  - name: "官方优选IP 172.67.0.1 #3"
+    type: vless
+    uuid: 2e04b0ed-afa2-4197-b0db-e09b2e7bb7f7
+    server: 172.67.0.1
+    port: 443
+    network: ws
+    tls: true
+    servername: r5nyh91v.pages.dev
+    client-fingerprint: chrome
+    ws-opts:
+      path: "/qmxewsabxg"
+      headers:
+        Host: r5nyh91v.pages.dev
+
+  - name: "官方优选IP 104.16.64.1 #4"
+    type: vless
+    uuid: 2e04b0ed-afa2-4197-b0db-e09b2e7bb7f7
+    server: 104.16.64.1
+    port: 443
+    network: ws
+    tls: true
+    servername: r5nyh91v.pages.dev
+    client-fingerprint: chrome
+    ws-opts:
+      path: "/qmxewsabxg"
+      headers:
+        Host: r5nyh91v.pages.dev
+
+  - name: "官方优选IP 104.22.64.1 #5"
+    type: vless
+    uuid: 2e04b0ed-afa2-4197-b0db-e09b2e7bb7f7
+    server: 104.22.64.1
+    port: 443
+    network: ws
+    tls: true
+    servername: r5nyh91v.pages.dev
+    client-fingerprint: chrome
+    ws-opts:
+      path: "/qmxewsabxg"
+      headers:
+        Host: r5nyh91v.pages.dev
+
+  - name: "官方优选IP 104.17.32.1 #6"
+    type: vless
+    uuid: 2e04b0ed-afa2-4197-b0db-e09b2e7bb7f7
+    server: 104.17.32.1
+    port: 443
+    network: ws
+    tls: true
+    servername: r5nyh91v.pages.dev
+    client-fingerprint: chrome
+    ws-opts:
+      path: "/qmxewsabxg"
+      headers:
+        Host: r5nyh91v.pages.dev
+
+  - name: "官方优选IP 104.17.192.1 #7"
+    type: vless
+    uuid: 2e04b0ed-afa2-4197-b0db-e09b2e7bb7f7
+    server: 104.17.192.1
+    port: 443
+    network: ws
+    tls: true
+    servername: r5nyh91v.pages.dev
+    client-fingerprint: chrome
+    ws-opts:
+      path: "/qmxewsabxg"
+      headers:
+        Host: r5nyh91v.pages.dev
+
+  - name: "官方优选IP 104.19.0.1 #8"
+    type: vless
+    uuid: 2e04b0ed-afa2-4197-b0db-e09b2e7bb7f7
+    server: 104.19.0.1
+    port: 443
+    network: ws
+    tls: true
+    servername: r5nyh91v.pages.dev
+    client-fingerprint: chrome
+    ws-opts:
+      path: "/qmxewsabxg"
+      headers:
+        Host: r5nyh91v.pages.dev
+
+  - name: "官方优选IP 172.66.0.1 #9"
+    type: vless
+    uuid: 2e04b0ed-afa2-4197-b0db-e09b2e7bb7f7
+    server: 172.66.0.1
+    port: 443
+    network: ws
+    tls: true
+    servername: r5nyh91v.pages.dev
+    client-fingerprint: chrome
+    ws-opts:
+      path: "/qmxewsabxg"
+      headers:
+        Host: r5nyh91v.pages.dev
+
+  - name: "官方优选IP 104.20.64.1 #10"
+    type: vless
+    uuid: 2e04b0ed-afa2-4197-b0db-e09b2e7bb7f7
+    server: 104.20.64.1
+    port: 443
+    network: ws
+    tls: true
+    servername: r5nyh91v.pages.dev
+    client-fingerprint: chrome
+    ws-opts:
+      path: "/qmxewsabxg"
+      headers:
+        Host: r5nyh91v.pages.dev
+
+  - name: "官方优选IP 104.21.0.1 #11"
+    type: vless
+    uuid: 2e04b0ed-afa2-4197-b0db-e09b2e7bb7f7
+    server: 104.21.0.1
+    port: 443
+    network: ws
+    tls: true
+    servername: r5nyh91v.pages.dev
+    client-fingerprint: chrome
+    ws-opts:
+      path: "/qmxewsabxg"
+      headers:
+        Host: r5nyh91v.pages.dev
+
+  - name: "官方优选IP 104.19.64.1 #12"
+    type: vless
+    uuid: 2e04b0ed-afa2-4197-b0db-e09b2e7bb7f7
+    server: 104.19.64.1
+    port: 443
+    network: ws
+    tls: true
+    servername: r5nyh91v.pages.dev
+    client-fingerprint: chrome
+    ws-opts:
+      path: "/qmxewsabxg"
+      headers:
+        Host: r5nyh91v.pages.dev
+
+  - name: "官方优选IP 104.17.0.1 #13"
+    type: vless
+    uuid: 2e04b0ed-afa2-4197-b0db-e09b2e7bb7f7
+    server: 104.17.0.1
+    port: 443
+    network: ws
+    tls: true
+    servername: r5nyh91v.pages.dev
+    client-fingerprint: chrome
+    ws-opts:
+      path: "/qmxewsabxg"
+      headers:
+        Host: r5nyh91v.pages.dev
+
+  - name: "官方优选IP 104.23.64.1 #14"
+    type: vless
+    uuid: 2e04b0ed-afa2-4197-b0db-e09b2e7bb7f7
+    server: 104.23.64.1
+    port: 443
+    network: ws
+    tls: true
+    servername: r5nyh91v.pages.dev
+    client-fingerprint: chrome
+    ws-opts:
+      path: "/qmxewsabxg"
+      headers:
+        Host: r5nyh91v.pages.dev
+
+  - name: "官方优选IP 104.24.0.1 #15"
+    type: vless
+    uuid: 2e04b0ed-afa2-4197-b0db-e09b2e7bb7f7
+    server: 104.24.0.1
+    port: 443
+    network: ws
+    tls: true
+    servername: r5nyh91v.pages.dev
+    client-fingerprint: chrome
+    ws-opts:
+      path: "/qmxewsabxg"
+      headers:
+        Host: r5nyh91v.pages.dev
+
+  - name: "官方优选IP 104.18.64.1 #16"
+    type: vless
+    uuid: 2e04b0ed-afa2-4197-b0db-e09b2e7bb7f7
+    server: 104.18.64.1
+    port: 443
+    network: ws
+    tls: true
+    servername: r5nyh91v.pages.dev
+    client-fingerprint: chrome
+    ws-opts:
+      path: "/qmxewsabxg"
+      headers:
+        Host: r5nyh91v.pages.dev
+
+  - name: "官方优选IP 104.27.19.224 #17"
+    type: vless
+    uuid: 2e04b0ed-afa2-4197-b0db-e09b2e7bb7f7
+    server: 104.27.19.224
+    port: 443
+    network: ws
+    tls: true
+    servername: r5nyh91v.pages.dev
+    client-fingerprint: chrome
+    ws-opts:
+      path: "/qmxewsabxg"
+      headers:
+        Host: r5nyh91v.pages.dev
+
+  - name: "官方优选IP 104.20.0.1 #18"
+    type: vless
+    uuid: 2e04b0ed-afa2-4197-b0db-e09b2e7bb7f7
+    server: 104.20.0.1
+    port: 443
+    network: ws
+    tls: true
+    servername: r5nyh91v.pages.dev
+    client-fingerprint: chrome
+    ws-opts:
+      path: "/qmxewsabxg"
+      headers:
+        Host: r5nyh91v.pages.dev
+
+  - name: "官方优选IP 104.22.0.1 #19"
+    type: vless
+    uuid: 2e04b0ed-afa2-4197-b0db-e09b2e7bb7f7
+    server: 104.22.0.1
+    port: 443
+    network: ws
+    tls: true
+    servername: r5nyh91v.pages.dev
+    client-fingerprint: chrome
+    ws-opts:
+      path: "/qmxewsabxg"
+      headers:
+        Host: r5nyh91v.pages.dev
+
+  - name: "官方优选IP 104.23.0.1 #20"
+    type: vless
+    uuid: 2e04b0ed-afa2-4197-b0db-e09b2e7bb7f7
+    server: 104.23.0.1
+    port: 443
+    network: ws
+    tls: true
+    servername: r5nyh91v.pages.dev
+    client-fingerprint: chrome
+    ws-opts:
+      path: "/qmxewsabxg"
+      headers:
+        Host: r5nyh91v.pages.dev
+
+  - name: "优选域名 www.garmin.com #1"
+    type: vless
+    uuid: 2e04b0ed-afa2-4197-b0db-e09b2e7bb7f7
+    server: www.garmin.com
+    port: 443
+    network: ws
+    tls: true
+    servername: r5nyh91v.pages.dev
+    client-fingerprint: chrome
+    ws-opts:
+      path: "/qmxewsabxg"
+      headers:
+        Host: r5nyh91v.pages.dev
+
+  - name: "优选域名 icook.tw #2"
+    type: vless
+    uuid: 2e04b0ed-afa2-4197-b0db-e09b2e7bb7f7
+    server: icook.tw
+    port: 443
+    network: ws
+    tls: true
+    servername: r5nyh91v.pages.dev
+    client-fingerprint: chrome
+    ws-opts:
+      path: "/qmxewsabxg"
+      headers:
+        Host: r5nyh91v.pages.dev
+
+  - name: "优选域名 www.visa.com.tw #3"
+    type: vless
+    uuid: 2e04b0ed-afa2-4197-b0db-e09b2e7bb7f7
+    server: www.visa.com.tw
+    port: 443
+    network: ws
+    tls: true
+    servername: r5nyh91v.pages.dev
+    client-fingerprint: chrome
+    ws-opts:
+      path: "/qmxewsabxg"
+      headers:
+        Host: r5nyh91v.pages.dev
+
+  - name: "优选域名 time.is #4"
+    type: vless
+    uuid: 2e04b0ed-afa2-4197-b0db-e09b2e7bb7f7
+    server: time.is
+    port: 443
+    network: ws
+    tls: true
+    servername: r5nyh91v.pages.dev
+    client-fingerprint: chrome
+    ws-opts:
+      path: "/qmxewsabxg"
+      headers:
+        Host: r5nyh91v.pages.dev
+
+  - name: "优选域名 bestcf.top #5"
+    type: vless
+    uuid: 2e04b0ed-afa2-4197-b0db-e09b2e7bb7f7
+    server: bestcf.top
+    port: 443
+    network: ws
+    tls: true
+    servername: r5nyh91v.pages.dev
+    client-fingerprint: chrome
+    ws-opts:
+      path: "/qmxewsabxg"
+      headers:
+        Host: r5nyh91v.pages.dev
+
+  - name: "优选域名 japan.com #6"
+    type: vless
+    uuid: 2e04b0ed-afa2-4197-b0db-e09b2e7bb7f7
+    server: japan.com
+    port: 443
+    network: ws
+    tls: true
+    servername: r5nyh91v.pages.dev
+    client-fingerprint: chrome
+    ws-opts:
+      path: "/qmxewsabxg"
+      headers:
+        Host: r5nyh91v.pages.dev
+
+  - name: "优选域名 cdn.2020111.xyz #7"
+    type: vless
+    uuid: 2e04b0ed-afa2-4197-b0db-e09b2e7bb7f7
+    server: cdn.2020111.xyz
+    port: 443
+    network: ws
+    tls: true
+    servername: r5nyh91v.pages.dev
+    client-fingerprint: chrome
+    ws-opts:
+      path: "/qmxewsabxg"
+      headers:
+        Host: r5nyh91v.pages.dev
+
+  - name: "优选域名 cf.090227.xyz #8"
+    type: vless
+    uuid: 2e04b0ed-afa2-4197-b0db-e09b2e7bb7f7
+    server: cf.090227.xyz
+    port: 443
+    network: ws
+    tls: true
+    servername: r5nyh91v.pages.dev
+    client-fingerprint: chrome
+    ws-opts:
+      path: "/qmxewsabxg"
+      headers:
+        Host: r5nyh91v.pages.dev
+
+  - name: "优选域名 cloudflare.182682.xyz #9"
+    type: vless
+    uuid: 2e04b0ed-afa2-4197-b0db-e09b2e7bb7f7
+    server: cloudflare.182682.xyz
+    port: 443
+    network: ws
+    tls: true
+    servername: r5nyh91v.pages.dev
+    client-fingerprint: chrome
+    ws-opts:
+      path: "/qmxewsabxg"
+      headers:
+        Host: r5nyh91v.pages.dev
+
+  - name: "优选域名 www.visa.com.sg #10"
+    type: vless
+    uuid: 2e04b0ed-afa2-4197-b0db-e09b2e7bb7f7
+    server: www.visa.com.sg
+    port: 443
+    network: ws
+    tls: true
+    servername: r5nyh91v.pages.dev
+    client-fingerprint: chrome
+    ws-opts:
+      path: "/qmxewsabxg"
+      headers:
+        Host: r5nyh91v.pages.dev
+
+proxy-groups:
+  - name: "CFPilot"
+    type: select
+    proxies:
+      - "自动选择"
+      - "故障转移"
+      - "优选IPv4"
+      - "官方优选IP 104.16.128.1 #1"
+      - "官方优选IP 104.17.64.1 #2"
+      - "官方优选IP 172.67.0.1 #3"
+      - "官方优选IP 104.16.64.1 #4"
+      - "官方优选IP 104.22.64.1 #5"
+      - "官方优选IP 104.17.32.1 #6"
+      - "官方优选IP 104.17.192.1 #7"
+      - "官方优选IP 104.19.0.1 #8"
+      - "官方优选IP 172.66.0.1 #9"
+      - "官方优选IP 104.20.64.1 #10"
+      - "官方优选IP 104.21.0.1 #11"
+      - "官方优选IP 104.19.64.1 #12"
+      - "官方优选IP 104.17.0.1 #13"
+      - "官方优选IP 104.23.64.1 #14"
+      - "官方优选IP 104.24.0.1 #15"
+      - "官方优选IP 104.18.64.1 #16"
+      - "官方优选IP 104.27.19.224 #17"
+      - "官方优选IP 104.20.0.1 #18"
+      - "官方优选IP 104.22.0.1 #19"
+      - "官方优选IP 104.23.0.1 #20"
+      - "优选域名 www.garmin.com #1"
+      - "优选域名 icook.tw #2"
+      - "优选域名 www.visa.com.tw #3"
+      - "优选域名 time.is #4"
+      - "优选域名 bestcf.top #5"
+      - "优选域名 japan.com #6"
+      - "优选域名 cdn.2020111.xyz #7"
+      - "优选域名 cf.090227.xyz #8"
+      - "优选域名 cloudflare.182682.xyz #9"
+      - "优选域名 www.visa.com.sg #10"
+
+  - name: "自动选择"
+    type: url-test
+    url: "http://www.gstatic.com/generate_204"
+    interval: 300
+    tolerance: 50
+    proxies:
+      - "官方优选IP 104.16.128.1 #1"
+      - "官方优选IP 104.17.64.1 #2"
+      - "官方优选IP 172.67.0.1 #3"
+      - "官方优选IP 104.16.64.1 #4"
+      - "官方优选IP 104.22.64.1 #5"
+      - "官方优选IP 104.17.32.1 #6"
+      - "官方优选IP 104.17.192.1 #7"
+      - "官方优选IP 104.19.0.1 #8"
+      - "官方优选IP 172.66.0.1 #9"
+      - "官方优选IP 104.20.64.1 #10"
+      - "官方优选IP 104.21.0.1 #11"
+      - "官方优选IP 104.19.64.1 #12"
+      - "官方优选IP 104.17.0.1 #13"
+      - "官方优选IP 104.23.64.1 #14"
+      - "官方优选IP 104.24.0.1 #15"
+      - "官方优选IP 104.18.64.1 #16"
+      - "官方优选IP 104.27.19.224 #17"
+      - "官方优选IP 104.20.0.1 #18"
+      - "官方优选IP 104.22.0.1 #19"
+      - "官方优选IP 104.23.0.1 #20"
+      - "优选域名 www.garmin.com #1"
+      - "优选域名 icook.tw #2"
+      - "优选域名 www.visa.com.tw #3"
+      - "优选域名 time.is #4"
+      - "优选域名 bestcf.top #5"
+      - "优选域名 japan.com #6"
+      - "优选域名 cdn.2020111.xyz #7"
+      - "优选域名 cf.090227.xyz #8"
+      - "优选域名 cloudflare.182682.xyz #9"
+      - "优选域名 www.visa.com.sg #10"
+
+  - name: "故障转移"
+    type: fallback
+    url: "http://www.gstatic.com/generate_204"
+    interval: 300
+    proxies:
+      - "官方优选IP 104.16.128.1 #1"
+      - "官方优选IP 104.17.64.1 #2"
+      - "官方优选IP 172.67.0.1 #3"
+      - "官方优选IP 104.16.64.1 #4"
+      - "官方优选IP 104.22.64.1 #5"
+      - "官方优选IP 104.17.32.1 #6"
+      - "官方优选IP 104.17.192.1 #7"
+      - "官方优选IP 104.19.0.1 #8"
+      - "官方优选IP 172.66.0.1 #9"
+      - "官方优选IP 104.20.64.1 #10"
+      - "官方优选IP 104.21.0.1 #11"
+      - "官方优选IP 104.19.64.1 #12"
+      - "官方优选IP 104.17.0.1 #13"
+      - "官方优选IP 104.23.64.1 #14"
+      - "官方优选IP 104.24.0.1 #15"
+      - "官方优选IP 104.18.64.1 #16"
+      - "官方优选IP 104.27.19.224 #17"
+      - "官方优选IP 104.20.0.1 #18"
+      - "官方优选IP 104.22.0.1 #19"
+      - "官方优选IP 104.23.0.1 #20"
+      - "优选域名 www.garmin.com #1"
+      - "优选域名 icook.tw #2"
+      - "优选域名 www.visa.com.tw #3"
+      - "优选域名 time.is #4"
+      - "优选域名 bestcf.top #5"
+      - "优选域名 japan.com #6"
+      - "优选域名 cdn.2020111.xyz #7"
+      - "优选域名 cf.090227.xyz #8"
+      - "优选域名 cloudflare.182682.xyz #9"
+      - "优选域名 www.visa.com.sg #10"
+
+  - name: "优选IPv4"
+    type: select
+    proxies:
+      - "官方优选IP 104.16.128.1 #1"
+      - "官方优选IP 104.17.64.1 #2"
+      - "官方优选IP 172.67.0.1 #3"
+      - "官方优选IP 104.16.64.1 #4"
+      - "官方优选IP 104.22.64.1 #5"
+      - "官方优选IP 104.17.32.1 #6"
+      - "官方优选IP 104.17.192.1 #7"
+      - "官方优选IP 104.19.0.1 #8"
+      - "官方优选IP 172.66.0.1 #9"
+      - "官方优选IP 104.20.64.1 #10"
+      - "官方优选IP 104.21.0.1 #11"
+      - "官方优选IP 104.19.64.1 #12"
+      - "官方优选IP 104.17.0.1 #13"
+      - "官方优选IP 104.23.64.1 #14"
+      - "官方优选IP 104.24.0.1 #15"
+      - "官方优选IP 104.18.64.1 #16"
+      - "官方优选IP 104.27.19.224 #17"
+      - "官方优选IP 104.20.0.1 #18"
+      - "官方优选IP 104.22.0.1 #19"
+      - "官方优选IP 104.23.0.1 #20"
+      - "优选域名 www.garmin.com #1"
+      - "优选域名 icook.tw #2"
+      - "优选域名 www.visa.com.tw #3"
+      - "优选域名 time.is #4"
+      - "优选域名 bestcf.top #5"
+      - "优选域名 japan.com #6"
+      - "优选域名 cdn.2020111.xyz #7"
+      - "优选域名 cf.090227.xyz #8"
+      - "优选域名 cloudflare.182682.xyz #9"
+      - "优选域名 www.visa.com.sg #10"
+
+rules:
+  - GEOSITE,category-ads-all,REJECT
+  - GEOSITE,youtube,CFPilot
+  - GEOSITE,netflix,CFPilot
+  - GEOSITE,disney,CFPilot
+  - GEOSITE,primevideo,CFPilot
+  - GEOSITE,hbo,CFPilot
+  - GEOSITE,bahamut,CFPilot
+  - GEOSITE,spotify,CFPilot
+  - GEOSITE,tiktok,CFPilot
+  - GEOSITE,openai,CFPilot
+  - GEOSITE,anthropic,CFPilot
+  - GEOSITE,google-gemini,CFPilot
+  - GEOSITE,github,CFPilot
+  - GEOSITE,telegram,CFPilot
+  - GEOSITE,google,CFPilot
+  - GEOSITE,twitter,CFPilot
+  - GEOSITE,facebook,CFPilot
+  - GEOSITE,instagram,CFPilot
+  - GEOSITE,wikimedia,CFPilot
+  - GEOIP,LAN,DIRECT,no-resolve
+  - GEOSITE,cn,DIRECT
+  - GEOIP,CN,DIRECT
+  - MATCH,CFPilot
