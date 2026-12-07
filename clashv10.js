@@ -1,17 +1,18 @@
 const main = (config) => {
 
   // ================================================================
-  // FlClash / Mihomo 白名单模式 + 精简链式代理 + 防 DNS 泄漏配置
+  // FlClash / Mihomo 白名单模式 + 精简链式代理 + 多端口独立出口 + 防 DNS 泄漏配置
   //
-  // 策略组结构（仅保留 3 个）：
+  // 端口说明：
+  //   - 7890（主端口）：按白名单规则分流（Google / 内地直连 / 其余走链式出口）
+  //   - 7891 ~ 7895（5 个独立出口端口，支持 HTTP / SOCKS5）：
+  //     直接绑定各自策略组，绕过分流规则，实现不同端口对应不同出口节点
+  //
+  // 策略组结构：
   //   1. Google（置顶） -> 链式出口 / 落地节点 / 链式中转 / DIRECT
   //   2. 链式中转       -> 全部机场节点 + DIRECT
   //   3. 链式出口       -> 落地节点(走链式) / 链式中转(跳过落地) / 落地节点(直连对照)
-  //
-  // 分流逻辑（白名单模式）：
-  //   Google / Antigravity -> Google 组（最高优先级）
-  //   局域网 & 内地直连名单 -> DIRECT
-  //   不在名单上的所有网址  -> 链式出口（代理）
+  //   4~8. 端口-7891 ~ 端口-7895 -> 各自独立出口（可选落地 / 订阅节点 / 链式 / DIRECT）
   // ================================================================
 
 
@@ -183,7 +184,7 @@ const main = (config) => {
     transitGroup: "链式中转",
     exitGroup: "链式出口",
 
-    // 落地节点，可以写多个，面板里随便切
+    // 落地节点，可以写多个，面板里随便切，也可在下方 PORT_EXITS 中分别绑定到不同端口
     //   type: http / socks5 / ss / vmess / trojan / hysteria2
     //   http/socks5 用 username + password
     //   ss 用 cipher + password
@@ -216,7 +217,37 @@ const main = (config) => {
 
 
   // ================================================================
-  // 8. 收集订阅原始节点（全部进入「链式中转」，排除落地节点防循环）
+  // 8. 多端口独立出口配置（新增 5 个 mixed 端口，同时支持 HTTP / SOCKS5）
+  //
+  //   - name: 面板中显示的策略组名称
+  //   - port: 本地监听端口（不要与 7890 或其他服务冲突）
+  //   - defaultProxy: 可选，填落地节点名 / 订阅节点名 / "链式出口" / "链式中转" / "DIRECT"
+  //                   留空或节点不存在时自动回退默认顺序，也可直接在 FlClash 面板里手动切
+  //   - udp: 默认 false（兼容 HTTP 落地并避免浏览器 QUIC 超时）；
+  //          若该端口使用支持 UDP 的落地/机场节点，可按需改为 true
+  // ================================================================
+
+  const PORT_EXITS = [
+    { name: "端口-7891", port: 7891, defaultProxy: "落地-东京机房", udp: false },
+    { name: "端口-7892", port: 7892, defaultProxy: "",              udp: false },
+    { name: "端口-7893", port: 7893, defaultProxy: "",              udp: false },
+    { name: "端口-7894", port: 7894, defaultProxy: "",              udp: false },
+    { name: "端口-7895", port: 7895, defaultProxy: "",              udp: false }
+  ];
+
+  const uniqueList = (list) => {
+    const result = [];
+    list.forEach((item) => {
+      if (item && result.indexOf(item) === -1) {
+        result.push(item);
+      }
+    });
+    return result;
+  };
+
+
+  // ================================================================
+  // 9. 收集订阅原始节点（全部进入「链式中转」，排除落地节点防循环）
   // ================================================================
 
   const originalProxies = Array.isArray(config["proxies"])
@@ -244,7 +275,7 @@ const main = (config) => {
 
 
   // ================================================================
-  // 9. 注入落地节点（链式 + 直连对照）并加 fake-ip 白名单
+  // 10. 注入落地节点（链式 + 直连对照）并加 fake-ip 白名单
   // ================================================================
 
   const chainNames = [];
@@ -268,7 +299,7 @@ const main = (config) => {
 
         const chainNode = Object.assign({}, base, {
           name: landing.name,
-          "dialer-proxy": CHAIN.transitGroup
+          "dialer-proxy": landing.dialerProxy || CHAIN.transitGroup
         });
 
         const directNode = Object.assign({}, base, {
@@ -299,42 +330,84 @@ const main = (config) => {
 
 
   // ================================================================
-  // 10. 构建最终策略组：仅保留 Google、链式中转、链式出口
+  // 11. 构建最终策略组：Google / 链式中转 / 链式出口 + 5 个独立端口组
   // ================================================================
 
   const googleGroup = {
     "name": "Google",
     "type": "select",
-    "proxies": [CHAIN.exitGroup]
-      .concat(chainNames)
-      .concat([CHAIN.transitGroup, "DIRECT"]),
+    "proxies": uniqueList(
+      [CHAIN.exitGroup]
+        .concat(chainNames)
+        .concat([CHAIN.transitGroup, "DIRECT"])
+    ),
     "icon": "https://cdn.jsdelivr.net/gh/n0de-sudo/Perfect-Rules@main/Clash/icons/Google.png"
   };
 
   const transitGroup = {
     "name": CHAIN.transitGroup,
     "type": "select",
-    "proxies": proxyNames.concat(["DIRECT"])
+    "proxies": uniqueList(proxyNames.concat(["DIRECT"]))
   };
 
   // 在「链式出口」中选「链式中转」，即可跳过落地出口IP，直接让国外流量走中转IP
   const exitGroup = {
     "name": CHAIN.exitGroup,
     "type": "select",
-    "proxies": chainNames
-      .concat([CHAIN.transitGroup])
-      .concat(directNames)
+    "proxies": uniqueList(
+      chainNames
+        .concat([CHAIN.transitGroup])
+        .concat(directNames)
+    )
   };
+
+  // 每个独立端口可选的出口候选列表（落地链式 > 链式出口/中转 > 落地直连 > 订阅节点 > DIRECT）
+  const portCandidates = uniqueList(
+    chainNames
+      .concat([CHAIN.exitGroup, CHAIN.transitGroup])
+      .concat(directNames)
+      .concat(proxyNames)
+      .concat(["DIRECT"])
+  );
+
+  const portGroups = PORT_EXITS.map((item) => {
+    const preferred =
+      item.defaultProxy && portCandidates.indexOf(item.defaultProxy) !== -1
+        ? [item.defaultProxy]
+        : [];
+    return {
+      "name": item.name,
+      "type": "select",
+      "proxies": uniqueList(preferred.concat(portCandidates))
+    };
+  });
 
   config["proxy-groups"] = [
     googleGroup,
     transitGroup,
     exitGroup
-  ];
+  ].concat(portGroups);
 
 
   // ================================================================
-  // 11. Remote Rule Providers（Google + 内地直连白名单）
+  // 12. 注入多端口监听器（Listeners）
+  //     直接绑定 proxy 到对应策略组，该端口所有流量强制走对应出口，不经过 rules
+  // ================================================================
+
+  const listenAddr = config["allow-lan"] ? "0.0.0.0" : "127.0.0.1";
+
+  config["listeners"] = PORT_EXITS.map((item) => ({
+    "name": "mixed-" + item.port,
+    "type": "mixed",
+    "port": item.port,
+    "listen": listenAddr,
+    "proxy": item.name,
+    "udp": Boolean(item.udp)
+  }));
+
+
+  // ================================================================
+  // 13. Remote Rule Providers（Google + 内地直连白名单）
   // ================================================================
 
   config["rule-providers"] = {
@@ -368,7 +441,7 @@ const main = (config) => {
 
 
   // ================================================================
-  // 12. 自定义补充名单（按需填写域名后缀即可）
+  // 14. 自定义补充名单（按需填写域名后缀即可）
   // ================================================================
 
   // 如果某个网站在内地白名单里，但你想强制走代理，填到这里：
@@ -390,7 +463,7 @@ const main = (config) => {
 
 
   // ================================================================
-  // 13. Routing rules（白名单模式：内地直连，其余全部走代理）
+  // 15. Routing rules（白名单模式：内地直连，其余全部走代理）
   // ================================================================
 
   config["rules"] = []
@@ -504,7 +577,7 @@ const main = (config) => {
 
 
   // ================================================================
-  // 14. Return generated config
+  // 16. Return generated config
   // ================================================================
 
   return config;
